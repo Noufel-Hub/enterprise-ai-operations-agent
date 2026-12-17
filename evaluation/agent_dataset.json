@@ -1,0 +1,178 @@
+[
+    {
+        "id": "AGENT-001",
+        "category": "single_tool",
+        "question": "What is the latest recorded temperature of GAS-101?",
+        "expected_tools": [
+            "latest_measurement"
+        ],
+        "expected_tool_arguments": [
+            {
+                "tool": "latest_measurement",
+                "arguments": {
+                    "equipment_id": "GAS-101"
+                }
+            }
+        ],
+        "expected_answer_contains": [
+            "GAS-101",
+            "28.5"
+        ]
+    },
+    {
+        "id": "AGENT-002",
+        "category": "dependent_tools",
+        "question": "Which equipment is offline and what are its latest recorded measurements?",
+        "expected_tools": [
+            "equipment_by_status",
+            "latest_measurement"
+        ],
+        "expected_tool_arguments": [
+            {
+                "tool": "equipment_by_status",
+                "arguments": {
+                    "status": "offline"
+                }
+            },
+            {
+                "tool": "latest_measurement",
+                "arguments": {
+                    "equipment_id": "GAS-103"
+                }
+            }
+        ],
+        "expected_answer_contains": [
+            "GAS-103",
+            "22.4",
+            "100.9"
+        ]
+    },
+    {
+        "id": "AGENT-003",
+        "category": "statistics",
+        "question": "What are the average, minimum and maximum recorded temperatures of GAS-101?",
+        "expected_tools": [
+            "measurement_statistics"
+        ],
+        "expected_tool_arguments": [
+            {
+                "tool": "measurement_statistics",
+                "arguments": {
+                    "equipment_id": "GAS-101"
+                }
+            }
+        ],
+        "expected_answer_contains": [
+            "GAS-101",
+            "25.85",
+            "24.5",
+            "28.5"
+        ]
+    },
+    {
+        "id": "AGENT-004",
+        "category": "rag",
+        "question": "What is the weekly maintenance procedure for gas analyzers?",
+        "expected_tools": [
+            "retrieve_technical_knowledge"
+        ],
+        "expected_tool_arguments": [],
+        "expected_answer_contains": [
+            "MAINT-W02",
+            "maintenance_procedures.md"
+        ]
+    },
+    {
+        "id": "AGENT-005",
+        "category": "query_reformulation",
+        "question": "Which checks should operators perform every day on their equipment?",
+        "expected_tools": [
+            "retrieve_technical_knowledge"
+        ],
+        "expected_tool_arguments": [],
+        "expected_answer_contains": [
+            "MAINT-D01",
+            "maintenance_procedures.md"
+        ]
+    },
+    {
+        "id": "AGENT-006",
+        "category": "mcp_rag",
+        "question": "Is the latest recorded temperature of GAS-102 within its nominal operating range?",
+        "expected_tools": [
+            "latest_measurement",
+            "retrieve_technical_knowledge"
+        ],
+        "expected_tool_arguments": [
+            {
+                "tool": "latest_measurement",
+                "arguments": {
+                    "equipment_id": "GAS-102"
+                }
+            }
+        ],
+        "expected_answer_contains": [
+            "GAS-102",
+            "31.8",
+            "20",
+            "30"
+        ]
+    },
+    {
+        "id": "AGENT-007",
+        "category": "multi_step_investigation",
+        "question": "Investigate the warning status of GAS-102 using its latest measurements, historical statistics and relevant technical procedures. Recommend appropriate follow-up actions.",
+        "expected_tools": [
+            "equipment_status",
+            "latest_measurement",
+            "measurement_statistics",
+            "retrieve_technical_knowledge"
+        ],
+        "expected_tool_arguments": [
+            {
+                "tool": "equipment_status",
+                "arguments": {
+                    "equipment_id": "GAS-102"
+                }
+            },
+            {
+                "tool": "latest_measurement",
+                "arguments": {
+                    "equipment_id": "GAS-102"
+                }
+            },
+            {
+                "tool": "measurement_statistics",
+                "arguments": {
+                    "equipment_id": "GAS-102"
+                }
+            }
+        ],
+        "expected_answer_contains": [
+            "GAS-102",
+            "31.8",
+            "102.1",
+            "TT-CHECK-07",
+            "temperature_troubleshooting.md"
+        ]
+    },
+    {
+        "id": "AGENT-008",
+        "category": "missing_data",
+        "question": "What is the equipment status of GAS-999?",
+        "expected_tools": [
+            "equipment_status"
+        ],
+        "expected_tool_arguments": [
+            {
+                "tool": "equipment_status",
+                "arguments": {
+                    "equipment_id": "GAS-999"
+                }
+            }
+        ],
+        "expected_answer_contains": [
+            "GAS-999"
+        ]
+    }
+]

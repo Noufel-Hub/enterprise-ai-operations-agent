@@ -1,0 +1,572 @@
+{
+    "timestamp": "2026-12-17T15:42:39.778258+00:00",
+    "configuration": {
+        "k": 3,
+        "min_similarity": 0.3,
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "indexed_chunks": 18,
+        "initialization_seconds": 8.598325799999657
+    },
+    "metrics": {
+        "total_cases": 13,
+        "in_domain_cases": 10,
+        "out_of_domain_cases": 3,
+        "procedure_cases": 7,
+        "passed_cases": 12,
+        "failed_cases": 1,
+        "overall_pass_rate": 0.9230769230769231,
+        "hit_at_1": 0.6,
+        "hit_at_3": 1,
+        "mrr": 0.7666666666666666,
+        "procedure_hit_at_3": 0.8571428571428571,
+        "out_of_domain_rejection_accuracy": 1,
+        "in_domain_acceptance_rate": 1,
+        "overall_rejection_accuracy": 1,
+        "mean_latency_ms": 11.894730769199668,
+        "median_latency_ms": 10.073800000100164,
+        "min_latency_ms": 8.219499999540858,
+        "max_latency_ms": 30.360999999174965
+    },
+    "results": [
+        {
+            "id": "RAG-001",
+            "category": "maintenance",
+            "query": "What is the weekly maintenance procedure for gas analyzers?",
+            "expected_sources": [
+                "maintenance_procedures.md"
+            ],
+            "expected_procedure": "MAINT-W02",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "maintenance_procedures.md",
+                "equipment_overview.md",
+                "maintenance_procedures.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "procedure_hit_at_3": 1,
+            "latency_ms": 8.219499999540858,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "## Weekly Maintenance Review\n\nProcedure ID: MAINT-W02\n\n- Review historical measurement statistics.\n- Identify repeated operational deviations.\n- Request visual inspection of equipment by authorized personnel.\n- Review unresolved incident reports.\n\n## Monthly Maintenance Review\n\nProcedure ID: MAINT-M03\n\n- Review calibration records.\n- Review sensor measurement consistency.\n- Review maintenance and incident history.\n- Assess whether professional servicing is required.\n\n## Maintenance Record Requirements\n\nEvery maintenance record should include:",
+                    "source": "maintenance_procedures.md",
+                    "chunk_id": "chunk_0009",
+                    "start_index": 544,
+                    "similarity": 0.505725622177124
+                },
+                {
+                    "content": "## Equipment Inventory\n\n| Equipment ID | Name | Location |\n|---|---|---|\n| GAS-101 | Gas Analyzer 1 | Process Line A |\n| GAS-102 | Gas Analyzer 2 | Process Line B |\n| GAS-103 | Gas Analyzer 3 | Process Line C |\n| GAS-104 | Gas Analyzer 4 | Process Line D |\n\n## Monitored Parameters\n\nEach gas analyzer records the following operational parameters:\n\n- Temperature, expressed in degrees Celsius (°C).\n- Absolute pressure, expressed in kilopascals (kPa).\n- Measurement timestamp, recorded in UTC.\n\n## Nominal Operating Conditions\n\nFor this demonstration system, the nominal operating ranges are:",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0001",
+                    "start_index": 367,
+                    "similarity": 0.505309522151947
+                },
+                {
+                    "content": "# Preventive Maintenance Procedures\n\nDocument ID: MP-004\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document defines a fictional preventive maintenance\nschedule for the industrial operations demonstration system.\nIt is not an approved real-world maintenance procedure.\n\n## Daily Maintenance Review\n\nProcedure ID: MAINT-D01\n\n- Review equipment availability and status.\n- Review the latest temperature and pressure measurements.\n- Identify missing or outdated measurements.\n- Record equipment warnings.\n\n## Weekly Maintenance Review\n\nProcedure ID: MAINT-W02",
+                    "source": "maintenance_procedures.md",
+                    "chunk_id": "chunk_0008",
+                    "start_index": 0,
+                    "similarity": 0.4906485378742218
+                }
+            ]
+        },
+        {
+            "id": "RAG-002",
+            "category": "temperature",
+            "query": "What procedure should be followed when an analyzer temperature exceeds its nominal operating range?",
+            "expected_sources": [
+                "temperature_troubleshooting.md"
+            ],
+            "expected_procedure": "TT-CHECK-07",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "temperature_troubleshooting.md",
+                "equipment_overview.md",
+                "temperature_troubleshooting.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "procedure_hit_at_3": 1,
+            "latency_ms": 9.923799998432514,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "# Gas Analyzer Temperature Troubleshooting\n\nDocument ID: TT-003\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document describes fictional temperature investigation\nprocedures for the industrial operations demonstration system.\nIt is not an approved real-world operating procedure.\n\n## Normal Temperature Range\n\nThe nominal operating temperature range is 20 to 30 °C.\n\nTemperatures above 30 °C or below 20 °C require investigation.\n\n## Potential Causes of Abnormal Temperature",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0014",
+                    "start_index": 0,
+                    "similarity": 0.6398923397064209
+                },
+                {
+                    "content": "## Nominal Operating Conditions\n\nFor this demonstration system, the nominal operating ranges are:\n\n- Temperature: 20 to 30 °C.\n- Pressure: 95 to 105 kPa.\n\nMeasurements outside these ranges require further investigation.\n\n## Equipment Status Definitions\n\n### Online\n\nThe equipment is operational and available for monitoring.\n\n### Warning\n\nThe equipment requires investigation due to a potential\noperational issue or abnormal measurement.\n\nA warning status does not necessarily indicate equipment failure.\n\n### Offline\n\nThe equipment is unavailable for normal operation.",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0002",
+                    "start_index": 861,
+                    "similarity": 0.6003959774971008
+                },
+                {
+                    "content": "## Troubleshooting Procedure TT-CHECK-07\n\nWhen abnormal temperature is detected:\n\n1. Retrieve the latest recorded temperature and timestamp.\n2. Compare the temperature with the nominal operating range.\n3. Retrieve historical temperature statistics.\n4. Determine whether the latest measurement is unusual\n   relative to historical observations.\n5. Review available ambient temperature and ventilation records.\n6. Request inspection by authorized maintenance personnel\n   if the deviation persists.\n7. Document the findings and recommended follow-up actions.\n\n## Escalation Criteria",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0016",
+                    "start_index": 686,
+                    "similarity": 0.5463542938232422
+                }
+            ]
+        },
+        {
+            "id": "RAG-003",
+            "category": "pressure",
+            "query": "How should an abnormal pressure measurement be investigated?",
+            "expected_sources": [
+                "pressure_troubleshooting.md"
+            ],
+            "expected_procedure": "PT-CHECK-04",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "pressure_troubleshooting.md",
+                "pressure_troubleshooting.md",
+                "pressure_troubleshooting.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "procedure_hit_at_3": 1,
+            "latency_ms": 8.4391999989748,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "## Troubleshooting Procedure PT-CHECK-04\n\nWhen abnormal pressure is detected:\n\n1. Retrieve the latest recorded pressure and timestamp.\n2. Compare the pressure against the nominal operating range.\n3. Retrieve historical minimum, maximum, and average pressure.\n4. Review whether the deviation is isolated or persistent.\n5. Request inspection of the gas supply and sampling system\n   by authorized maintenance personnel.\n6. Record the findings in an incident report.\n\n## Escalation Criteria\n\nEscalate the incident if:",
+                    "source": "pressure_troubleshooting.md",
+                    "chunk_id": "chunk_0012",
+                    "start_index": 594,
+                    "similarity": 0.7103947401046753
+                },
+                {
+                    "content": "# Gas Analyzer Pressure Troubleshooting\n\nDocument ID: PT-002\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document defines fictional pressure troubleshooting\nprocedures for the industrial operations demonstration system.\nIt is not an approved real-world operating procedure.\n\n## Normal Pressure Range\n\nThe nominal absolute pressure range is 95 to 105 kPa.\n\n## Potential Causes of Abnormal Pressure\n\n- Restricted gas flow.\n- Pressure regulator malfunction.\n- Gas supply instability.\n- Leakage in the sampling system.\n- Pressure sensor measurement error.",
+                    "source": "pressure_troubleshooting.md",
+                    "chunk_id": "chunk_0011",
+                    "start_index": 0,
+                    "similarity": 0.5859048962593079
+                },
+                {
+                    "content": "## Escalation Criteria\n\nEscalate the incident if:\n\n- Pressure remains outside the nominal operating range.\n- Repeated abnormal pressure measurements are observed.\n- A potential leak is suspected.\n\n## Important Limitations\n\nA single abnormal pressure measurement is insufficient\nto establish the root cause.\n\nThe AI assistant must distinguish observed measurements\nfrom potential explanations and must not authorize\nphysical equipment interventions.",
+                    "source": "pressure_troubleshooting.md",
+                    "chunk_id": "chunk_0013",
+                    "start_index": 1059,
+                    "similarity": 0.5659682750701904
+                }
+            ]
+        },
+        {
+            "id": "RAG-004",
+            "category": "incident",
+            "query": "What information must be included in an incident report?",
+            "expected_sources": [
+                "incident_escalation.md"
+            ],
+            "expected_procedure": "INC-09",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "incident_escalation.md",
+                "incident_escalation.md",
+                "maintenance_procedures.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "procedure_hit_at_3": 1,
+            "latency_ms": 8.975900000223191,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "Recommended action: Promptly escalate to the responsible\noperations supervisor for human assessment.\n\n## Incident Reporting Procedure INC-09\n\nAn incident report must contain:\n\n1. Equipment identification and location.\n2. Current recorded equipment status.\n3. Latest available measurements and timestamps.\n4. Comparison against nominal operating ranges.\n5. Relevant historical measurement statistics.\n6. Applicable technical documentation and procedure IDs.\n7. Potential causes, clearly identified as hypotheses.\n8. Recommended follow-up actions.\n9. Proposed severity classification.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0006",
+                    "start_index": 1007,
+                    "similarity": 0.6462599635124207
+                },
+                {
+                    "content": "# Industrial Incident Classification and Escalation\n\nDocument ID: IE-005\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document defines fictional incident classification\nand escalation rules for the industrial operations\ndemonstration system.\n\nIt is not an approved real-world emergency procedure.\n\n## Incident Severity Levels\n\n### Level 1 - Advisory\n\nEquipment is online and measurements are within nominal\noperating ranges, but a minor concern has been identified.\n\nRecommended action: Document the observation and continue\nroutine monitoring.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0004",
+                    "start_index": 0,
+                    "similarity": 0.4500425457954407
+                },
+                {
+                    "content": "## Weekly Maintenance Review\n\nProcedure ID: MAINT-W02\n\n- Review historical measurement statistics.\n- Identify repeated operational deviations.\n- Request visual inspection of equipment by authorized personnel.\n- Review unresolved incident reports.\n\n## Monthly Maintenance Review\n\nProcedure ID: MAINT-M03\n\n- Review calibration records.\n- Review sensor measurement consistency.\n- Review maintenance and incident history.\n- Assess whether professional servicing is required.\n\n## Maintenance Record Requirements\n\nEvery maintenance record should include:",
+                    "source": "maintenance_procedures.md",
+                    "chunk_id": "chunk_0009",
+                    "start_index": 544,
+                    "similarity": 0.444799542427063
+                }
+            ]
+        },
+        {
+            "id": "RAG-005",
+            "category": "operating_conditions",
+            "query": "What are the nominal temperature and pressure ranges for gas analyzers?",
+            "expected_sources": [
+                "equipment_overview.md"
+            ],
+            "expected_procedure": null,
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "temperature_troubleshooting.md",
+                "equipment_overview.md",
+                "pressure_troubleshooting.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 2,
+            "hit_at_1": 0,
+            "hit_at_3": 1,
+            "reciprocal_rank": 0.5,
+            "procedure_hit_at_3": null,
+            "latency_ms": 8.532500000001164,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "# Gas Analyzer Temperature Troubleshooting\n\nDocument ID: TT-003\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document describes fictional temperature investigation\nprocedures for the industrial operations demonstration system.\nIt is not an approved real-world operating procedure.\n\n## Normal Temperature Range\n\nThe nominal operating temperature range is 20 to 30 °C.\n\nTemperatures above 30 °C or below 20 °C require investigation.\n\n## Potential Causes of Abnormal Temperature",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0014",
+                    "start_index": 0,
+                    "similarity": 0.6828316450119019
+                },
+                {
+                    "content": "## Equipment Inventory\n\n| Equipment ID | Name | Location |\n|---|---|---|\n| GAS-101 | Gas Analyzer 1 | Process Line A |\n| GAS-102 | Gas Analyzer 2 | Process Line B |\n| GAS-103 | Gas Analyzer 3 | Process Line C |\n| GAS-104 | Gas Analyzer 4 | Process Line D |\n\n## Monitored Parameters\n\nEach gas analyzer records the following operational parameters:\n\n- Temperature, expressed in degrees Celsius (°C).\n- Absolute pressure, expressed in kilopascals (kPa).\n- Measurement timestamp, recorded in UTC.\n\n## Nominal Operating Conditions\n\nFor this demonstration system, the nominal operating ranges are:",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0001",
+                    "start_index": 367,
+                    "similarity": 0.6578487157821655
+                },
+                {
+                    "content": "# Gas Analyzer Pressure Troubleshooting\n\nDocument ID: PT-002\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document defines fictional pressure troubleshooting\nprocedures for the industrial operations demonstration system.\nIt is not an approved real-world operating procedure.\n\n## Normal Pressure Range\n\nThe nominal absolute pressure range is 95 to 105 kPa.\n\n## Potential Causes of Abnormal Pressure\n\n- Restricted gas flow.\n- Pressure regulator malfunction.\n- Gas supply instability.\n- Leakage in the sampling system.\n- Pressure sensor measurement error.",
+                    "source": "pressure_troubleshooting.md",
+                    "chunk_id": "chunk_0011",
+                    "start_index": 0,
+                    "similarity": 0.6403512954711914
+                }
+            ]
+        },
+        {
+            "id": "RAG-006",
+            "category": "maintenance",
+            "query": "Which checks should operators perform every day on their equipment?",
+            "expected_sources": [
+                "maintenance_procedures.md"
+            ],
+            "expected_procedure": "MAINT-D01",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "incident_escalation.md",
+                "equipment_overview.md",
+                "maintenance_procedures.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 3,
+            "hit_at_1": 0,
+            "hit_at_3": 1,
+            "reciprocal_rank": 0.3333333333333333,
+            "procedure_hit_at_3": 0,
+            "latency_ms": 10.073800000100164,
+            "passed": false,
+            "retrieved_documents": [
+                {
+                    "content": "Recommended action: Document the observation and continue\nroutine monitoring.\n\n### Level 2 - Warning\n\nEquipment reports a warning status or a measurement\noutside the nominal operating range.\n\nRecommended action: Investigate the available measurements,\nreview relevant troubleshooting documentation, and notify\nthe maintenance team.\n\n### Level 3 - Critical\n\nEquipment is unexpectedly offline, multiple abnormal\nconditions are observed, or a potentially serious\noperational issue has been identified.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0005",
+                    "start_index": 507,
+                    "similarity": 0.4250466227531433
+                },
+                {
+                    "content": "### Offline\n\nThe equipment is unavailable for normal operation.\n\nHistorical measurements may remain accessible, but they must\nnot be interpreted as live operating conditions.\n\n## Investigation Guidelines\n\nAn equipment investigation should consider:\n\n1. Current equipment status.\n2. Latest recorded measurements.\n3. Measurement timestamps.\n4. Historical measurement statistics.\n5. Relevant troubleshooting documentation.\n\nEquipment status alone is insufficient to establish the root\ncause of an operational issue.",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0003",
+                    "start_index": 1367,
+                    "similarity": 0.40832948684692383
+                },
+                {
+                    "content": "## Maintenance Record Requirements\n\nEvery maintenance record should include:\n\n- Equipment ID.\n- Date and time in UTC.\n- Observed equipment status.\n- Relevant measurement values.\n- Identified abnormalities.\n- Recommended follow-up actions.\n- Responsible maintenance personnel.\n\n## Authorization Requirements\n\nThe AI assistant may retrieve information, analyze\nmeasurements, and recommend maintenance reviews.\n\nPhysical interventions, calibration changes, equipment\nrestarts, and configuration changes require authorization\nfrom qualified personnel.",
+                    "source": "maintenance_procedures.md",
+                    "chunk_id": "chunk_0010",
+                    "start_index": 1016,
+                    "similarity": 0.372802734375
+                }
+            ]
+        },
+        {
+            "id": "RAG-007",
+            "category": "maintenance",
+            "query": "How often should calibration records and servicing history be reviewed?",
+            "expected_sources": [
+                "maintenance_procedures.md"
+            ],
+            "expected_procedure": "MAINT-M03",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "maintenance_procedures.md",
+                "equipment_overview.md",
+                "incident_escalation.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "procedure_hit_at_3": 1,
+            "latency_ms": 9.435300000404823,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "## Weekly Maintenance Review\n\nProcedure ID: MAINT-W02\n\n- Review historical measurement statistics.\n- Identify repeated operational deviations.\n- Request visual inspection of equipment by authorized personnel.\n- Review unresolved incident reports.\n\n## Monthly Maintenance Review\n\nProcedure ID: MAINT-M03\n\n- Review calibration records.\n- Review sensor measurement consistency.\n- Review maintenance and incident history.\n- Assess whether professional servicing is required.\n\n## Maintenance Record Requirements\n\nEvery maintenance record should include:",
+                    "source": "maintenance_procedures.md",
+                    "chunk_id": "chunk_0009",
+                    "start_index": 544,
+                    "similarity": 0.5099111795425415
+                },
+                {
+                    "content": "### Offline\n\nThe equipment is unavailable for normal operation.\n\nHistorical measurements may remain accessible, but they must\nnot be interpreted as live operating conditions.\n\n## Investigation Guidelines\n\nAn equipment investigation should consider:\n\n1. Current equipment status.\n2. Latest recorded measurements.\n3. Measurement timestamps.\n4. Historical measurement statistics.\n5. Relevant troubleshooting documentation.\n\nEquipment status alone is insufficient to establish the root\ncause of an operational issue.",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0003",
+                    "start_index": 1367,
+                    "similarity": 0.48640668392181396
+                },
+                {
+                    "content": "Recommended action: Promptly escalate to the responsible\noperations supervisor for human assessment.\n\n## Incident Reporting Procedure INC-09\n\nAn incident report must contain:\n\n1. Equipment identification and location.\n2. Current recorded equipment status.\n3. Latest available measurements and timestamps.\n4. Comparison against nominal operating ranges.\n5. Relevant historical measurement statistics.\n6. Applicable technical documentation and procedure IDs.\n7. Potential causes, clearly identified as hypotheses.\n8. Recommended follow-up actions.\n9. Proposed severity classification.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0006",
+                    "start_index": 1007,
+                    "similarity": 0.43280506134033203
+                }
+            ]
+        },
+        {
+            "id": "RAG-008",
+            "category": "incident",
+            "query": "When should an unexpectedly offline analyzer be escalated to a supervisor?",
+            "expected_sources": [
+                "incident_escalation.md"
+            ],
+            "expected_procedure": null,
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "equipment_overview.md",
+                "incident_escalation.md",
+                "incident_escalation.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 2,
+            "hit_at_1": 0,
+            "hit_at_3": 1,
+            "reciprocal_rank": 0.5,
+            "procedure_hit_at_3": null,
+            "latency_ms": 10.41570000052161,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "### Offline\n\nThe equipment is unavailable for normal operation.\n\nHistorical measurements may remain accessible, but they must\nnot be interpreted as live operating conditions.\n\n## Investigation Guidelines\n\nAn equipment investigation should consider:\n\n1. Current equipment status.\n2. Latest recorded measurements.\n3. Measurement timestamps.\n4. Historical measurement statistics.\n5. Relevant troubleshooting documentation.\n\nEquipment status alone is insufficient to establish the root\ncause of an operational issue.",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0003",
+                    "start_index": 1367,
+                    "similarity": 0.5054386258125305
+                },
+                {
+                    "content": "Recommended action: Document the observation and continue\nroutine monitoring.\n\n### Level 2 - Warning\n\nEquipment reports a warning status or a measurement\noutside the nominal operating range.\n\nRecommended action: Investigate the available measurements,\nreview relevant troubleshooting documentation, and notify\nthe maintenance team.\n\n### Level 3 - Critical\n\nEquipment is unexpectedly offline, multiple abnormal\nconditions are observed, or a potentially serious\noperational issue has been identified.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0005",
+                    "start_index": 507,
+                    "similarity": 0.4844689667224884
+                },
+                {
+                    "content": "Recommended action: Promptly escalate to the responsible\noperations supervisor for human assessment.\n\n## Incident Reporting Procedure INC-09\n\nAn incident report must contain:\n\n1. Equipment identification and location.\n2. Current recorded equipment status.\n3. Latest available measurements and timestamps.\n4. Comparison against nominal operating ranges.\n5. Relevant historical measurement statistics.\n6. Applicable technical documentation and procedure IDs.\n7. Potential causes, clearly identified as hypotheses.\n8. Recommended follow-up actions.\n9. Proposed severity classification.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0006",
+                    "start_index": 1007,
+                    "similarity": 0.40198516845703125
+                }
+            ]
+        },
+        {
+            "id": "RAG-009",
+            "category": "equipment",
+            "query": "What does a warning equipment status mean? Does it necessarily indicate a failure?",
+            "expected_sources": [
+                "equipment_overview.md"
+            ],
+            "expected_procedure": null,
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "incident_escalation.md",
+                "temperature_troubleshooting.md",
+                "equipment_overview.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 3,
+            "hit_at_1": 0,
+            "hit_at_3": 1,
+            "reciprocal_rank": 0.3333333333333333,
+            "procedure_hit_at_3": null,
+            "latency_ms": 10.478000000148313,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "Recommended action: Document the observation and continue\nroutine monitoring.\n\n### Level 2 - Warning\n\nEquipment reports a warning status or a measurement\noutside the nominal operating range.\n\nRecommended action: Investigate the available measurements,\nreview relevant troubleshooting documentation, and notify\nthe maintenance team.\n\n### Level 3 - Critical\n\nEquipment is unexpectedly offline, multiple abnormal\nconditions are observed, or a potentially serious\noperational issue has been identified.",
+                    "source": "incident_escalation.md",
+                    "chunk_id": "chunk_0005",
+                    "start_index": 507,
+                    "similarity": 0.7082185745239258
+                },
+                {
+                    "content": "## Escalation Criteria\n\nEscalate the incident if:\n\n- Abnormal temperatures persist.\n- Temperature deviations become more severe.\n- Abnormal temperature is accompanied by abnormal pressure.\n- Equipment becomes unavailable.\n\n## Important Limitations\n\nAn abnormal temperature does not establish the cause\nof an equipment warning.\n\nHistorical statistics alone cannot establish a temporal trend.\nAdditional time-series measurements are required.\n\nThe AI assistant must not recommend unauthorized changes\nto equipment operating conditions.",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0017",
+                    "start_index": 1244,
+                    "similarity": 0.603750467300415
+                },
+                {
+                    "content": "## Nominal Operating Conditions\n\nFor this demonstration system, the nominal operating ranges are:\n\n- Temperature: 20 to 30 °C.\n- Pressure: 95 to 105 kPa.\n\nMeasurements outside these ranges require further investigation.\n\n## Equipment Status Definitions\n\n### Online\n\nThe equipment is operational and available for monitoring.\n\n### Warning\n\nThe equipment requires investigation due to a potential\noperational issue or abnormal measurement.\n\nA warning status does not necessarily indicate equipment failure.\n\n### Offline\n\nThe equipment is unavailable for normal operation.",
+                    "source": "equipment_overview.md",
+                    "chunk_id": "chunk_0002",
+                    "start_index": 861,
+                    "similarity": 0.570149302482605
+                }
+            ]
+        },
+        {
+            "id": "RAG-010",
+            "category": "temperature",
+            "query": "A gas analyzer is running hotter than expected. Which troubleshooting checks are recommended?",
+            "expected_sources": [
+                "temperature_troubleshooting.md"
+            ],
+            "expected_procedure": "TT-CHECK-07",
+            "expected_rejection": false,
+            "actual_rejection": false,
+            "rejection_correct": true,
+            "retrieved_sources": [
+                "temperature_troubleshooting.md",
+                "temperature_troubleshooting.md",
+                "temperature_troubleshooting.md"
+            ],
+            "document_count": 3,
+            "first_relevant_rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "procedure_hit_at_3": 1,
+            "latency_ms": 10.88270000036573,
+            "passed": true,
+            "retrieved_documents": [
+                {
+                    "content": "# Gas Analyzer Temperature Troubleshooting\n\nDocument ID: TT-003\nVersion: 1.0\nClassification: Synthetic demonstration documentation\n\n## Purpose\n\nThis document describes fictional temperature investigation\nprocedures for the industrial operations demonstration system.\nIt is not an approved real-world operating procedure.\n\n## Normal Temperature Range\n\nThe nominal operating temperature range is 20 to 30 °C.\n\nTemperatures above 30 °C or below 20 °C require investigation.\n\n## Potential Causes of Abnormal Temperature",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0014",
+                    "start_index": 0,
+                    "similarity": 0.5935932397842407
+                },
+                {
+                    "content": "## Troubleshooting Procedure TT-CHECK-07\n\nWhen abnormal temperature is detected:\n\n1. Retrieve the latest recorded temperature and timestamp.\n2. Compare the temperature with the nominal operating range.\n3. Retrieve historical temperature statistics.\n4. Determine whether the latest measurement is unusual\n   relative to historical observations.\n5. Review available ambient temperature and ventilation records.\n6. Request inspection by authorized maintenance personnel\n   if the deviation persists.\n7. Document the findings and recommended follow-up actions.\n\n## Escalation Criteria",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0016",
+                    "start_index": 686,
+                    "similarity": 0.5187391638755798
+                },
+                {
+                    "content": "## Potential Causes of Abnormal Temperature\n\n- Changes in ambient temperature.\n- Insufficient ventilation.\n- Abnormal process gas temperature.\n- Internal component heating.\n- Temperature sensor measurement error.\n\n## Troubleshooting Procedure TT-CHECK-07\n\nWhen abnormal temperature is detected:",
+                    "source": "temperature_troubleshooting.md",
+                    "chunk_id": "chunk_0015",
+                    "start_index": 472,
+                    "similarity": 0.5116140842437744
+                }
+            ]
+        },
+        {
+            "id": "RAG-011",
+            "category": "out_of_domain",
+            "query": "What is the capital of Switzerland?",
+            "expected_sources": [],
+            "expected_procedure": null,
+            "expected_rejection": true,
+            "actual_rejection": true,
+            "rejection_correct": true,
+            "retrieved_sources": [],
+            "document_count": 0,
+            "first_relevant_rank": null,
+            "hit_at_1": null,
+            "hit_at_3": null,
+            "reciprocal_rank": null,
+            "procedure_hit_at_3": null,
+            "latency_ms": 30.360999999174965,
+            "passed": true,
+            "retrieved_documents": []
+        },
+        {
+            "id": "RAG-012",
+            "category": "out_of_domain",
+            "query": "How do I prepare a traditional Italian pizza?",
+            "expected_sources": [],
+            "expected_procedure": null,
+            "expected_rejection": true,
+            "actual_rejection": true,
+            "rejection_correct": true,
+            "retrieved_sources": [],
+            "document_count": 0,
+            "first_relevant_rank": null,
+            "hit_at_1": null,
+            "hit_at_3": null,
+            "reciprocal_rank": null,
+            "procedure_hit_at_3": null,
+            "latency_ms": 16.99660000122094,
+            "passed": true,
+            "retrieved_documents": []
+        },
+        {
+            "id": "RAG-013",
+            "category": "out_of_domain",
+            "query": "What are the best investment strategies for retirement?",
+            "expected_sources": [],
+            "expected_procedure": null,
+            "expected_rejection": true,
+            "actual_rejection": true,
+            "rejection_correct": true,
+            "retrieved_sources": [],
+            "document_count": 0,
+            "first_relevant_rank": null,
+            "hit_at_1": null,
+            "hit_at_3": null,
+            "reciprocal_rank": null,
+            "procedure_hit_at_3": null,
+            "latency_ms": 11.897500000486616,
+            "passed": true,
+            "retrieved_documents": []
+        }
+    ]
+}

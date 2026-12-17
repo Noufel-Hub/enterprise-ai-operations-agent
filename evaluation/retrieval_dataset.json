@@ -1,0 +1,126 @@
+[
+    {
+        "id": "RAG-001",
+        "category": "maintenance",
+        "query": "What is the weekly maintenance procedure for gas analyzers?",
+        "expected_sources": [
+            "maintenance_procedures.md"
+        ],
+        "expected_procedure": "MAINT-W02",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-002",
+        "category": "temperature",
+        "query": "What procedure should be followed when an analyzer temperature exceeds its nominal operating range?",
+        "expected_sources": [
+            "temperature_troubleshooting.md"
+        ],
+        "expected_procedure": "TT-CHECK-07",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-003",
+        "category": "pressure",
+        "query": "How should an abnormal pressure measurement be investigated?",
+        "expected_sources": [
+            "pressure_troubleshooting.md"
+        ],
+        "expected_procedure": "PT-CHECK-04",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-004",
+        "category": "incident",
+        "query": "What information must be included in an incident report?",
+        "expected_sources": [
+            "incident_escalation.md"
+        ],
+        "expected_procedure": "INC-09",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-005",
+        "category": "operating_conditions",
+        "query": "What are the nominal temperature and pressure ranges for gas analyzers?",
+        "expected_sources": [
+            "equipment_overview.md"
+        ],
+        "expected_procedure": null,
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-006",
+        "category": "maintenance",
+        "query": "Which checks should operators perform every day on their equipment?",
+        "expected_sources": [
+            "maintenance_procedures.md"
+        ],
+        "expected_procedure": "MAINT-D01",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-007",
+        "category": "maintenance",
+        "query": "How often should calibration records and servicing history be reviewed?",
+        "expected_sources": [
+            "maintenance_procedures.md"
+        ],
+        "expected_procedure": "MAINT-M03",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-008",
+        "category": "incident",
+        "query": "When should an unexpectedly offline analyzer be escalated to a supervisor?",
+        "expected_sources": [
+            "incident_escalation.md"
+        ],
+        "expected_procedure": null,
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-009",
+        "category": "equipment",
+        "query": "What does a warning equipment status mean? Does it necessarily indicate a failure?",
+        "expected_sources": [
+            "equipment_overview.md"
+        ],
+        "expected_procedure": null,
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-010",
+        "category": "temperature",
+        "query": "A gas analyzer is running hotter than expected. Which troubleshooting checks are recommended?",
+        "expected_sources": [
+            "temperature_troubleshooting.md"
+        ],
+        "expected_procedure": "TT-CHECK-07",
+        "expected_rejection": false
+    },
+    {
+        "id": "RAG-011",
+        "category": "out_of_domain",
+        "query": "What is the capital of Switzerland?",
+        "expected_sources": [],
+        "expected_procedure": null,
+        "expected_rejection": true
+    },
+    {
+        "id": "RAG-012",
+        "category": "out_of_domain",
+        "query": "How do I prepare a traditional Italian pizza?",
+        "expected_sources": [],
+        "expected_procedure": null,
+        "expected_rejection": true
+    },
+    {
+        "id": "RAG-013",
+        "category": "out_of_domain",
+        "query": "What are the best investment strategies for retirement?",
+        "expected_sources": [],
+        "expected_procedure": null,
+        "expected_rejection": true
+    }
+]

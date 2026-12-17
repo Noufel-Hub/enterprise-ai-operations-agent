@@ -33,3 +33,7 @@ htmlcov/
 *.db-journal
 *.db-shm
 *.db-wal
+
+# Automatically generated evaluation reports
+evaluation/results/agent_evaluation.json
+evaluation/results/retrieval_evaluation.json
