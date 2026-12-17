@@ -1,7 +1,11 @@
 import sqlite3
+from typing import cast
 
 import pytest
 from fastapi.testclient import TestClient
+
+from unittest.mock import AsyncMock, Mock
+from langchain_core.messages import AIMessage
 
 import src.main as main
 from src.database import get_connection, init_db
@@ -14,7 +18,36 @@ from src.tools.sensor_tools import (
 import src.tools.sensor_tools as sensor_tools
 
 
-client = TestClient(main.app)
+@pytest.fixture
+def client(monkeypatch):
+
+    fake_agent = Mock()
+
+    fake_agent.ainvoke = AsyncMock(
+        return_value={
+            "messages": [
+                AIMessage(
+                    content="Mocked agent response."
+                )
+            ]
+        }
+    )
+
+    monkeypatch.setattr(
+        main,
+        "build_agent",
+        AsyncMock(return_value=fake_agent)
+    )
+
+    monkeypatch.setattr(
+        main,
+        "get_vector_store",
+        Mock(return_value=None)
+    )
+
+    with TestClient(main.app) as test_client:
+
+        yield test_client
 
 
 @pytest.fixture(autouse=True)
@@ -61,7 +94,7 @@ def setup_test_database(tmp_path, monkeypatch):
 
     yield test_db_path
 
-def test_root():
+def test_root(client):
     response = client.get("/")
 
     assert response.status_code == 200
@@ -69,7 +102,7 @@ def test_root():
         "message": "Enterprise AI Operations Agent is running"
     }
 
-def test_get_equipment():
+def test_get_equipment(client):
     response = client.get("/equipment")
 
     assert response.status_code == 200
@@ -81,7 +114,7 @@ def test_get_equipment():
     assert equipment_list[1]["equipment_id"] == "GAS-102"
     assert equipment_list[2]["equipment_id"] == "GAS-103"
 
-def test_create_equipment():
+def test_create_equipment(client):
     new_equipment = {
         "equipment_id": "GAS-104",
         "name": "Gas Analyzer 4",
@@ -94,7 +127,7 @@ def test_create_equipment():
     assert response.status_code == 201
     assert response.json() == new_equipment
 
-def test_create_duplicate_equipment():
+def test_create_duplicate_equipment(client):
     duplicate_equipment = {
         "equipment_id": "GAS-101",
         "name": "Duplicate Gas Analyzer",
@@ -109,7 +142,7 @@ def test_create_duplicate_equipment():
         "detail": "Equipment ID already exists"
     }
 
-def test_create_equipment_invalid_status():
+def test_create_equipment_invalid_status(client):
     invalid_equipment = {
         "equipment_id": "GAS-105",
         "name": "Gas Analyzer 5",
@@ -121,7 +154,7 @@ def test_create_equipment_invalid_status():
 
     assert response.status_code == 422
 
-def test_equipment_persistence():
+def test_equipment_persistence(client):
     new_equipment = {
         "equipment_id": "GAS-105",
         "name": "Gas Analyzer 5",
@@ -141,7 +174,7 @@ def test_equipment_persistence():
     assert "GAS-105" in equipment_ids
 
 
-def test_get_measurements():
+def test_get_measurements(client):
     response = client.get("/measurements")
 
     assert response.status_code == 200
@@ -156,7 +189,7 @@ def test_get_measurements():
         for measurement in measurements
     )
 
-def test_create_measurement():
+def test_create_measurement(client):
     new_measurement = {
         "equipment_id": "GAS-103",
         "timestamp": "2026-10-11T10:02:00Z",
@@ -169,7 +202,7 @@ def test_create_measurement():
     assert response.status_code == 201
     assert response.json() == new_measurement
 
-def test_create_measurement_invalid_timestamp():
+def test_create_measurement_invalid_timestamp(client):
     invalid_measurement = {
         "equipment_id": "GAS-103",
         "timestamp": "not_a_date",
@@ -185,7 +218,7 @@ def test_create_measurement_invalid_timestamp():
     assert response.status_code == 422
     assert len(client.get("/measurements").json()) == 3
 
-def test_create_measurement_negative_pressure():
+def test_create_measurement_negative_pressure(client):
     invalid_measurement = {
         "equipment_id": "GAS-103",
         "timestamp": "2026-10-11T10:02:00Z",
@@ -201,7 +234,7 @@ def test_create_measurement_negative_pressure():
     assert response.status_code == 422
     assert len(client.get("/measurements").json()) == 3
 
-def test_create_measurement_without_timezone():
+def test_create_measurement_without_timezone(client):
     invalid_measurement = {
         "equipment_id": "GAS-103",
         "timestamp": "2026-10-11T10:02:00",
@@ -217,7 +250,7 @@ def test_create_measurement_without_timezone():
     assert response.status_code == 422
     assert len(client.get("/measurements").json()) == 3
 
-def test_create_measurement_timezone_normalization():
+def test_create_measurement_timezone_normalization(client):
     new_measurement = {
         "equipment_id": "GAS-103",
         "timestamp": "2026-10-11T12:00:00+02:00",
@@ -234,7 +267,7 @@ def test_create_measurement_timezone_normalization():
     assert response.json()["timestamp"] == "2026-10-11T10:00:00Z"
     assert len(client.get("/measurements").json()) == 4
 
-def test_create_measurement_unknown_equipment():
+def test_create_measurement_unknown_equipment(client):
     invalid_measurement = {
         "equipment_id": "GAS-999",
         "timestamp": "2026-10-11T10:02:00Z",
@@ -252,34 +285,43 @@ def test_create_measurement_unknown_equipment():
     assert len(client.get("/measurements").json()) == 3
 
 
-def test_ask_agent(monkeypatch):
-    class FakeMessage:
-        text = "The latest temperature of GAS-101 is 28.5°C."
+def test_ask_agent(client):
 
-    class FakeAgent:
-        def invoke(self, state):
-            return {
-                "messages": [
-                    FakeMessage()
-                ]
-            }
+    expected_answer = (
+        "The latest temperature of GAS-101 is 28.5 °C."
+    )
 
-    monkeypatch.setattr(main, "agent", FakeAgent())
+    fake_agent = main.app.state.agent
+
+    fake_agent.ainvoke.return_value = {
+        "messages": [
+            AIMessage(content=expected_answer)
+        ]
+    }
+
+    question = (
+        "What is the latest temperature of GAS-101?"
+    )
 
     response = client.post(
         "/agent/ask",
-        json={
-            "question": "What is the latest temperature of GAS-101?"
-        }
+        json={"question": question}
     )
 
     assert response.status_code == 200
+
     assert response.json() == {
-        "answer": "The latest temperature of GAS-101 is 28.5°C."
+        "answer": expected_answer
     }
 
+    fake_agent.ainvoke.assert_awaited_once()
 
-def test_ask_agent_empty_question():
+    call_arguments = fake_agent.ainvoke.call_args.args[0]
+
+    assert call_arguments["messages"][0].content == question
+
+
+def test_ask_agent_empty_question(client):
     response = client.post(
         "/agent/ask",
         json={"question": ""}
@@ -366,3 +408,58 @@ def test_get_measurement_statistics_tool(
 
     assert result["temperature_unit"] == "°C"
     assert result["pressure_unit"] == "kPa"
+
+
+def test_ask_agent_provider_unavailable(client):
+
+    fake_agent = main.app.state.agent
+
+    fake_agent.ainvoke.side_effect = main.GoogleAPIError(
+        code=503,
+        response_json={
+            "error": {
+                "code": 503,
+                "message": "This model is currently experiencing high demand.",
+                "status": "UNAVAILABLE"
+            }
+        }
+    )
+
+    response = client.post(
+        "/agent/ask",
+        json={
+            "question": "What is the status of GAS-101?"
+        }
+    )
+
+    assert response.status_code == 503
+
+    assert response.json() == {
+        "detail": (
+            "The AI service is temporarily unavailable. "
+            "Please try again later."
+        )
+    }
+
+
+def test_agent_initialization(client):
+
+    mocked_build_agent = cast(
+        AsyncMock,
+        main.build_agent
+    )
+
+    mocked_get_vector_store = cast(
+        Mock,
+        main.get_vector_store
+    )
+
+    mocked_build_agent.assert_awaited_once()
+
+    mocked_get_vector_store.assert_called_once()
+
+    assert main.app.state.agent is not None
+
+    assert main.app.state.agent is (
+        mocked_build_agent.return_value
+    )

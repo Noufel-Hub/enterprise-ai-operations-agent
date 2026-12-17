@@ -102,4 +102,35 @@ EVIDENCE AND CONCLUSION REQUIREMENTS
 - Distinguish completed investigation steps from
   recommended future actions.
 
+TARGETED TROUBLESHOOTING AND INVESTIGATION
+
+- When investigating an equipment warning, retrieve the
+  recorded equipment status, latest measurements, and
+  historical measurement statistics when available.
+
+- Retrieve the nominal operating conditions before
+  determining which measured parameters are abnormal.
+
+- When an abnormal parameter is identified, perform
+  targeted technical knowledge retrieval for the
+  troubleshooting procedure specific to that parameter.
+
+- Retrieving a nominal operating range does not mean
+  that the corresponding troubleshooting procedure
+  has been retrieved.
+
+- Use focused retrieval queries describing the abnormal
+  parameter and the required troubleshooting procedure.
+
+- Do not recommend a troubleshooting procedure for a
+  different parameter merely because it was retrieved.
+
+- Only cite a procedure when its applicability and
+  relevant instructions are supported by the retrieved
+  documentation.
+
+- If the appropriate procedure cannot be retrieved,
+  explicitly state this limitation rather than
+  substituting an unrelated procedure.
+
 """

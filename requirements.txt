@@ -1,4 +1,3 @@
-
 # Web API
 fastapi==0.142.2
 uvicorn[standard]==0.54.0
@@ -10,8 +9,13 @@ python-dotenv==1.2.4
 # LLM and agent orchestration
 langchain-core==1.7.6
 langchain-google-genai==4.4.3
+google-genai==3.0.0
 langgraph==1.2.20
 langgraph-prebuilt==1.1.1
+
+# Model Context Protocol (MCP)
+mcp==1.30.0
+langchain-mcp-adapters==0.3.2
 
 # RAG and semantic retrieval
 langchain-community==0.4.2

@@ -1,5 +1,14 @@
+import asyncio
 import sqlite3
-from fastapi import FastAPI, HTTPException
+
+import logging
+
+from langchain_google_genai.chat_models import GoogleAPIError
+from google.genai.errors import ServerError
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException, Request
 
 from src.models.equipment import Equipment
 from src.models.measurement import Measurement
@@ -7,13 +16,36 @@ from src.database import get_connection
 
 from langchain_core.messages import HumanMessage
 
-from src.agent.graph import agent
+from src.agent.mcp_graph import build_agent
+from src.rag.vector_store import get_vector_store
 from src.models.agent import AgentRequest, AgentResponse
+
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    print("Initializing MCP-integrated agent...")
+
+    app.state.agent = await build_agent()
+
+    print("Initializing RAG knowledge base...")
+
+    await asyncio.to_thread(get_vector_store)
+
+    print("Enterprise AI Operations Agent is ready.")
+
+    yield
+
+    print("Shutting down Enterprise AI Operations Agent...")
 
 
 app = FastAPI(
     title="Enterprise AI Operations Agent",
-    version="0.1.0",
+    version="0.2.0",
+    lifespan=lifespan
 )
 
 
@@ -69,7 +101,6 @@ def create_equipment(equipment: Equipment):
         connection.close()
 
 
-
 @app.get("/measurements", response_model=list[Measurement])
 def get_measurements():
     connection = get_connection()
@@ -123,13 +154,33 @@ def create_measurement(measurement: Measurement):
 
 
 @app.post("/agent/ask", response_model=AgentResponse)
-def ask_agent(request: AgentRequest):
-    result = agent.invoke({
-        "messages": [
-            HumanMessage(content=request.question)
-        ]
-    })
+async def ask_agent(
+    request: AgentRequest,
+    http_request: Request
+):
 
-    final_message = result["messages"][-1]
+    agent = http_request.app.state.agent
 
-    return AgentResponse(answer=final_message.text)
+    try:
+
+        result = await agent.ainvoke({
+            "messages": [
+                HumanMessage(content=request.question)
+            ]
+        })
+
+        final_message = result["messages"][-1]
+
+        return AgentResponse(answer=final_message.text)
+
+    except (GoogleAPIError, ServerError) as exc:
+
+        logger.exception("LLM provider request failed")
+
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The AI service is temporarily unavailable. "
+                "Please try again later."
+            )
+        ) from exc
